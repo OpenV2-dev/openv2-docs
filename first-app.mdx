@@ -1,0 +1,55 @@
+---
+title: How to build your first app
+description: Sign in, create a project from the dashboard, send your first prompts, and see the preview update.
+---
+
+## 1. Sign in
+
+From [openv2.dev](https://openv2.dev), **sign in** or create an account (Supabase-backed auth—email/password or OAuth depending on your deployment).
+
+## 2. Start from the Dashboard
+
+After login you land on the **Dashboard** (`/dashboard`).
+
+- Use the **main input** to describe a **new** app in one or two sentences.
+- Or pick an **existing project** from the list to continue.
+
+Starting new creates a **project** and opens **`/chat/{projectId}`**.
+
+## 3. Learn the layout
+
+In the chat workspace you typically have:
+
+| Area | Role |
+| --- | --- |
+| **Header** | Model picker, credits, collaborators, build actions, settings |
+| **Chat** | Where you ask the AI for features and fixes |
+| **Workbench** | Preview, code editor, files, terminal |
+
+See [Workspace](/dashboard-projects) for more detail.
+
+## 4. First prompts that work well
+
+Try one of these patterns:
+
+- **Scaffold:** “Expo app with two tabs: Home (hero + CTA) and Profile (editable display name stored in React state).”
+- **Navigation:** “Add a stack navigator: Home → Details with a parameter.”
+- **Polish:** “Use a cohesive dark theme, 8px spacing scale, and accessible touch targets.”
+
+The assistant will **write files** and may run **`npx expo install`** or similar in the **terminal**.
+
+## 5. Watch the Preview
+
+Open the **Preview** tab. After installs and dev server start, you should see the **web** build inside a **device frame**. Use **reload** if the UI looks stale.
+
+## 6. Credits
+
+Each completed assistant turn typically uses **credits** ([Billing & plans](/billing-plans)). On **Free**, you get a **daily** allowance; paid plans add larger pools via Stripe.
+
+## 7. Save and versions
+
+When a turn finishes and files changed, OpenV2 **snapshots** the project and can record a **version**—see [Versions & history](/versions-history).
+
+---
+
+**Next:** [How to test on your device](/test-on-device) · [How to prompt successfully](/prompting)

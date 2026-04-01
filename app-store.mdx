@@ -1,0 +1,33 @@
+---
+title: App Store
+description: High-level path from OpenV2 to an iOS build and Apple App Store submission.
+---
+
+OpenV2 helps you work in **Expo** and use **build flows** (see [Builds & mobile](/builds-mobile)) toward an **iOS** binary. **Apple’s review** and **developer account** requirements are still yours—similar in spirit to store guides in ecosystems like [Rork’s publishing docs](https://docs.rork.com/).
+
+## Before you build
+
+- **Apple Developer Program** membership (paid).
+- **Bundle identifier** consistent across `app.json` / `app.config` and App Store Connect.
+- **Icons, display name, privacy policy URL**—Apple expects these to be coherent with the binary.
+
+## In OpenV2
+
+- Use the header **build** flow to progress through **iOS** steps (Apple sign-in, Expo/EAS linkage, submission prompts as implemented in your version).
+- Fix **native dependency** issues the wizard surfaces before uploading.
+
+## Common friction
+
+- **Missing capabilities** (Sign in with Apple, push, background modes) must match **entitlements**.
+- **Review guidelines**: login demos, account deletion, data collection disclosure in **App Privacy**.
+
+## After upload
+
+- **TestFlight** for internal and external testers.
+- Respond to **App Review** messages in App Store Connect; iterate in OpenV2 and **rebuild** as needed.
+
+<Warning>
+  Submission timelines and rejection reasons are controlled by **Apple**. Use their documentation as the source of truth for policy.
+</Warning>
+
+Related: [Builds & mobile](/builds-mobile) · [FAQ](/faq)

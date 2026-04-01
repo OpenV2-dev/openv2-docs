@@ -1,0 +1,40 @@
+---
+title: Backend
+description: OpenV2 Cloud (managed Supabase), bringing your own database, and how to prompt for server-backed features.
+---
+
+Complex apps need **data that survives refresh**, **auth**, and sometimes **server logic**. In OpenV2 you have two main paths.
+
+## OpenV2 Cloud (managed Supabase)
+
+When your deployment enables it, **OpenV2 Cloud** provisions **scoped Supabase credentials** per **user** and **OpenV2 project**:
+
+- **PostgreSQL** with **table name prefixes** so your app’s tables stay isolated in shared infrastructure.
+- **URL + anon key** injected into the template so the Expo client can use the Supabase JS SDK.
+- Migrations may run through OpenV2 **API** routes so naming stays consistent.
+
+Ask the assistant in plain language: “Add email login with Supabase Auth and a `posts` table with RLS so users only see their rows.”
+
+If you see **“cloud not configured”**, that environment does not have OpenV2 Cloud turned on—use **your own backend** (below) or local-only state until ops enable it.
+
+## Your own Supabase (or other API)
+
+You can connect **any HTTP API** or **your own Supabase project**:
+
+- Add **env-style** config the way your template expects (ask the assistant to wire `EXPO_PUBLIC_*` variables and secure keys appropriately).
+- Never paste **service role** keys into client code; keep privileged keys on a **server** you control.
+
+See also [Integrations (APIs)](/integrations).
+
+## Prompting for backends
+
+1. **Model the data** (entities, ownership, public vs private).
+2. **Auth first** if you need accounts.
+3. **RLS / authorization** for Supabase—state “users must only read their rows.”
+4. Ask for **migrations or SQL** in small steps with **rollback** notes.
+
+<Tip>
+  OpenV2 Cloud is **your app’s** database layer, separate from where OpenV2 stores **platform** accounts and chat metadata.
+</Tip>
+
+Related: [Integrations](/integrations) · [Billing & plans](/billing-plans)

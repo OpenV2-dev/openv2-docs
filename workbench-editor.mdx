@@ -1,0 +1,34 @@
+---
+title: Workbench & editor
+description: Preview, Code, file tree, terminal, and how they interact with the AI.
+---
+
+The **workbench** is the IDE-like panel alongside chat. Tabs vary by layout but commonly include:
+
+## Preview
+
+Shows the **running app** from the Expo dev server inside a **device frame**. You can reload, change device profile, and open QR / tunnel controls where available. See [Preview & devices](/preview-devices).
+
+## Code (editor)
+
+- **CodeMirror**-based editor with syntax highlighting for common languages used in Expo projects (TypeScript, TSX, CSS, JSON, Markdown, etc.).
+- **File tabs** for quick switching; changes you make manually are real files in WebContainer—the AI sees them on the next request via the snapshot.
+- Use manual edits for **small fixes**; use chat for **larger refactors** so the assistant keeps context consistent.
+
+## File tree
+
+Browse folders, open files, and use context actions (rename, delete, new file/folder—where enabled). The AI uses the same filesystem; avoid editing `node_modules` or generated folders.
+
+## Terminal
+
+A real **xterm.js** terminal attached to WebContainer. The AI may run installs (`npm`, `npx expo …`). You can also run commands yourself (for example `npx expo start` if needed).
+
+## Dashboard / Details tabs
+
+Some layouts include **project overview** or **metadata** views for at-a-glance context.
+
+<Tip>
+  If preview looks stuck after a big dependency change, check the **terminal** for install errors, then ask the assistant to fix them explicitly.
+</Tip>
+
+Related: [Chat & AI assistant](/chat-ai-assistant)

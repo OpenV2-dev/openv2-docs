@@ -1,0 +1,43 @@
+---
+title: Chat & AI assistant
+description: How prompts, streaming, models, credits, and tool execution work from a user perspective.
+---
+
+The **chat** is the main control surface for OpenV2. You ask; the assistant plans edits and commands; results apply to your **WebContainer** project and show up in **Preview** and the **editor**.
+
+## Prompting effectively
+
+- **State the goal** (“Add forgot-password flow”) and **constraints** (“use React Navigation only”, “keep existing theme”).
+- **Point to files** if you know them (`screens/Login.tsx`).
+- For UI tweaks, use the **element inspector** in preview when available so the model gets structured context about the node you clicked.
+
+## Models
+
+Use the **model selector** in the header to pick which LLM backs your session (offerings depend on **OpenV2 configuration** and provider availability). Stronger models can be better for architecture; faster models can be enough for small edits.
+
+## Credits
+
+Billing is **credit-based** for AI turns:
+
+- **Free** includes a **daily credit allowance** (see [Billing & plans](/billing-plans)).
+- **Pro / Ultra** packs include larger monthly credit pools purchased via **Stripe** checkout.
+
+When credits are insufficient, the app will prompt you to **upgrade** or wait for the next daily reset on Free.
+
+## What happens when you send a message
+
+1. **Auth and credits** are checked on the server.
+2. The client sends a **compact snapshot** of your project files (up to a size limit) so the model sees current code.
+3. The model responds with **text** and may issue **tool calls** (read/write/edit files, search, run shell commands).
+4. **File and shell tools** are applied in your browser’s WebContainer so `node_modules`, dev server, and preview stay in sync.
+5. When the turn completes, **history** and optionally a **new version** are saved.
+
+## Viewer role
+
+If you were invited as a **viewer**, you will see a notice that you **cannot** use the AI to edit the project—you can still browse the workspace as allowed by the product.
+
+## Suggestions and plans
+
+The UI may show **suggested follow-up prompts**, **thinking** / planning blocks, or structured **implementation plans** depending on the assistant mode—use them to confirm direction before large changes.
+
+Related: [Workbench & editor](/workbench-editor) · [Versions & history](/versions-history)

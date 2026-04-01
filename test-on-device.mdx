@@ -1,0 +1,40 @@
+---
+title: How to test on your device
+description: Expo Go, QR codes, tunnel preview, and what to expect compared to in-browser preview.
+---
+
+You can validate your OpenV2 project on a **real phone** in addition to the **in-browser** device frame.
+
+## In-browser preview (fastest)
+
+The workbench **Preview** runs your app’s **web** target inside a frame. Use this for **layout, navigation, and most UI** work. It is the tightest loop with WebContainer.
+
+## Expo Go + QR
+
+When the dev server shows a **QR code** (Expo’s workflow):
+
+1. Install **Expo Go** on your phone (iOS App Store / Google Play).
+2. Scan the QR code from the OpenV2 preview panel **or** from the terminal output, as shown in your session.
+3. The phone loads the **development build** through Expo’s networking.
+
+**Tips**
+
+- Phone and machine must reach the dev server (same network or tunnel, depending on setup).
+- If scan fails, check **firewall**, **VPN**, and that the dev server is **running** (watch the terminal tab).
+
+## Tunnel preview (no Expo Go)
+
+Some deployments offer a **tunnel** path (e.g. Cloudflare-backed) so a **phone browser** can hit your session without the same LAN. Use the **QR / tunnel** controls in **Preview** when your operator has enabled them.
+
+<Warning>
+  Tunnels depend on **network quality** and **infrastructure**. If the tunnel is down, fall back to **Expo Go** or **in-browser** preview.
+</Warning>
+
+## What might differ on device
+
+- **Native-only APIs** may not appear in web preview; test on device when you add camera, push, or deep links.
+- **Performance** on real hardware reveals slow lists and large images—ask the assistant to optimize after you see jank.
+
+---
+
+Next: [Publishing to Play Store](/play-store) (APK/AAB) or [App Store](/app-store) when you are ready for distribution.

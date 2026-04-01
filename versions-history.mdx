@@ -1,0 +1,39 @@
+---
+title: Versions & history
+description: How OpenV2 saves snapshots, versions, and how to restore earlier states.
+---
+
+OpenV2 ties **chat history** to **filesystem snapshots** so you can recover from experiments safely.
+
+## Automatic saves
+
+After an assistant turn completes and **files changed**, the platform:
+
+1. **Captures** a snapshot of your project files (excluding heavy folders like `node_modules`).
+2. **Compares** with the previous snapshot to see what changed.
+3. **Creates a version** linked to that assistant message when appropriate.
+4. **Stores** messages and metadata in the cloud (when authenticated).
+
+## Versions
+
+A **version** typically includes:
+
+- A **label** or description derived from the change.
+- The **message** in chat that triggered it.
+- The **file snapshot** needed to restore the tree.
+
+## Restore
+
+From the version UI (badge or history control in chat, depending on build):
+
+- Choose an earlier **version** to **restore** the files and **truncate** chat to that point in history—so the story of the project matches the code.
+
+<Note>
+  Restoring replaces the current working tree for that project. If you need a branch-like workflow, duplicate the project or export files before restoring.
+</Note>
+
+## Local fallback
+
+If cloud persistence is unavailable, some data may fall back to **browser storage**—prefer staying logged in for cross-device continuity.
+
+Related: [Collaboration](/collaboration)

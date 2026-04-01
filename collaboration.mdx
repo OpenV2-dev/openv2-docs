@@ -1,0 +1,42 @@
+---
+title: Collaboration
+description: Invite teammates as editors or viewers and understand what each role can do.
+---
+
+OpenV2 projects can be **shared** so multiple signed-in users work against the same cloud project.
+
+## Roles
+
+| Role | Typical use |
+| --- | --- |
+| **Owner** | You created the project; full control, billing, and invites. |
+| **Editor** | Can use the assistant, edit files, and run terminal actions like the owner (subject to product rules). |
+| **Viewer** | Can browse the workspace but **cannot** send AI prompts that edit the project—the UI explains that you are in read-only collaboration mode. |
+
+## Inviting someone
+
+1. From the project **header**, open **Invite collaborators** (wording may vary slightly).
+2. Choose whether the invite is for an **editor** or **viewer**.
+3. Share the generated **link**. When the recipient opens it:
+   - If they are not signed in, they are sent to authenticate and then **return** to complete the invite.
+   - They are added to **`project_collaborators`** and redirected to **`/chat/{projectId}`** with invite context.
+
+Invite URLs follow this pattern:
+
+`https://your-openv2-domain/invite/project/{PROJECT_ID}?role=editor`
+
+or `role=viewer`.
+
+## Presence
+
+The header may show **avatars** for active collaborators so you know others are in the same project.
+
+## Comments
+
+Where enabled, a **comments** menu supports async discussion on the project without mixing everything into the main AI thread.
+
+<Note>
+  Only invite people you trust—editors can change code and run commands in the shared environment.
+</Note>
+
+Related: [Versions & history](/versions-history)

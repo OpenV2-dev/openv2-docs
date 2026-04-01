@@ -1,0 +1,38 @@
+---
+title: Billing & plans
+description: Credits, Free vs Pro vs Ultra, Stripe checkout, and managing subscription from settings.
+---
+
+OpenV2 uses **credits** to meter assistant usage (typically **one credit per completed AI message**—exact rules follow the live product and server configuration).
+
+## Plans (overview)
+
+The product is structured around **Free**, **Pro**, and **Ultra** (names and numbers may be tuned in the app):
+
+- **Free** — $0; includes **public projects**, a **daily credit allowance** (for example **5 credits per day** in current pricing UI), standard model access, and community support.
+- **Pro** — Paid; larger **monthly credit packs** (for example 100 / 250 / 500 credits at different price points).
+- **Ultra** — Paid; highest **monthly credit tiers** (for example 1K–5K credits).
+
+Open the **upgrade / pricing** modal from the app to see **current** prices and feature bullets—they are authoritative over this documentation.
+
+## Checkout (Stripe)
+
+Upgrades go through **Stripe Checkout**:
+
+1. Pick a plan and credit tier in the pricing UI.
+2. Confirm—you are redirected to **Stripe** to pay.
+3. After success, you return to OpenV2 (for example via a **success** route) and your **plan / credits** update after webhook processing.
+
+## Customer portal
+
+**Billing** in **Settings** may offer **Manage subscription** (Stripe Customer Portal) so you can update payment method or cancel according to Stripe’s flows.
+
+## Usage tab
+
+In **Settings → Usage** you can review consumption patterns (exact metrics depend on implementation).
+
+<Warning>
+  Credits and plan limits are enforced server-side. Running out of credits blocks new assistant turns until you upgrade, purchase more, or the next daily reset on Free.
+</Warning>
+
+Related: [Chat & AI assistant](/chat-ai-assistant) · [Settings & account](/settings-account)

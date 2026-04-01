@@ -1,0 +1,44 @@
+---
+title: Troubleshooting
+description: Fix common issues with preview, terminal, auth, credits, and collaboration.
+---
+
+## Preview is blank or stale
+
+- Click **reload** in the preview chrome.
+- Check the **terminal** for `expo start` errors or failed **npm install**.
+- After large dependency changes, wait for install to finish, then reload.
+
+## “Out of credits” or requests blocked
+
+- Confirm plan on [Billing & plans](/billing-plans); **Free** tiers reset **daily**.
+- Complete **Stripe** checkout if you started an upgrade.
+
+## Tunnel / QR does not connect
+
+- Try **same network** for LAN-based Expo, or retry **tunnel** when the network is unstable.
+- Disable **VPN** temporarily to test.
+
+## Auth or redirect loops
+
+- Clear site data for your OpenV2 domain, sign in again.
+- If using **invite links**, ensure you complete login with the **return URL** intact.
+
+## Viewer cannot use AI
+
+Expected: **viewer** role is read-only for AI. Ask the **owner** for an **editor** invite—see [Collaboration](/collaboration).
+
+## TypeScript or red screen errors
+
+- Copy the **full error** into chat with the **file path**.
+- Run **install** again if types for a new package are missing.
+
+## OpenV2 Cloud errors
+
+If backend features fail with **not configured**, OpenV2 Cloud may be off in that environment—use [Backend](/backend) “bring your own” or local state.
+
+---
+
+## Publishing this docs site on Mintlify
+
+This folder is a **Mintlify** project (`docs.json` + MDX pages). In the [Mintlify dashboard](https://mintlify.com/), connect your **GitHub** repo, set the **docs root** to the `docs` directory (or the path where `docs.json` lives), and deploy. Update `navbar.links` in `docs.json` if your production app URL differs from `https://openv2.dev`.

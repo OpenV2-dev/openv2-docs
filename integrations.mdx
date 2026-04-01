@@ -1,0 +1,34 @@
+---
+title: Integrations (APIs)
+description: Connecting third-party APIs and services to your OpenV2 Expo project.
+---
+
+External **APIs** let your app send messages, take payments, load maps, and sync data—without implementing everything yourself.
+
+## Pattern
+
+1. **Pick the API** (REST or GraphQL; check if an official SDK supports React Native).
+2. **Secrets**: use **server-side** proxies or **Expo config** appropriately—**do not** ship private API keys in client bundles when the provider forbids it.
+3. **Prompt OpenV2**: “Add a `lib/api/weather.ts` client for \[base URL\], typed responses, and error handling; call it from Home with loading and error UI.”
+
+## Common categories
+
+| Need | Typical approach |
+| --- | --- |
+| **Auth** | Supabase Auth, OAuth providers—see [Backend](/backend) |
+| **Payments** | RevenueCat, Stripe (often need native config and store setup) |
+| **Maps / location** | Provider SDKs compatible with Expo |
+| **AI features** | Your backend calling model APIs; avoid exposing master keys in the app |
+
+## Reliability
+
+- Handle **timeouts**, **429 rate limits**, and **offline** states in UI.
+- Add **retry** only where safe (idempotent reads).
+
+## Testing
+
+Use **in-browser preview** for quick UI; use a **real device** for camera, push, and deep links.
+
+---
+
+Related: [How to prompt successfully](/prompting) · [Play Store](/play-store)

@@ -1,0 +1,31 @@
+---
+title: Why Expo in OpenV2
+description: How OpenV2 standardizes on Expo/React Native and what that means for your app.
+---
+
+Platforms like [Rork](https://docs.rork.com/) document a split between **React Native (Expo)** and **native Swift** products. **OpenV2 standardizes on Expo / React Native** for the in-browser AI workspace.
+
+## Why Expo fits OpenV2
+
+- **One codebase** for iOS and Android from the same project.
+- **Expo tooling** (`expo start`, EAS) matches how OpenV2 runs **Node in the browser** and drives **preview + builds**.
+- **Large ecosystem** (navigation, UI libs, Supabase client) the assistant can install with **`npx expo install`**.
+
+## What you get in the template
+
+- Familiar **app directory** layouts (Expo Router–style projects are common).
+- **Web preview** for fast iteration; **device** testing via Expo Go or tunnel flows.
+- **Build wizards** in the header for moving toward **APK / AAB / iOS** workflows (see [Builds & mobile](/builds-mobile)).
+
+## Trade-offs
+
+- **Heavy native modules** outside Expo’s supported set may need **config plugins** or may be **impractical** inside WebContainer—ask early.
+- **Store submission** still requires **Apple Developer** and **Google Play** accounts and compliance work; OpenV2 assists the **Expo side**, not legal or policy approval.
+
+## If you need pure native Swift
+
+That is **outside** the default OpenV2 template. Export or copy generated patterns to a native project, or use a platform dedicated to Swift-in-browser workflows.
+
+---
+
+Related: [Backend](/backend) · [Publishing](/app-store)

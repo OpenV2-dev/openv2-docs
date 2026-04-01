@@ -1,0 +1,29 @@
+---
+title: Dashboard & projects
+description: How the dashboard organizes projects and how to start new work.
+---
+
+The **Dashboard** (`/dashboard`) is your home after sign-in.
+
+## What you see
+
+- **Greeting / context** — quick orientation and calls to action.
+- **Chat input** — start a **new** project from a short description; this creates a fresh chat + workspace.
+- **Project list** — continue previous apps; each row opens the same project in the chat workspace.
+
+## Projects
+
+- Each project has a stable **ID** used in the URL: `/chat/{id}`.
+- Projects are **persisted in the cloud** (Supabase) when you are logged in, including messages and file snapshots for versioning.
+- **Public vs private** behavior can depend on plan and product settings—check your plan details in billing.
+
+## Onboarding
+
+You may see a short **onboarding survey** to tailor the experience; you can complete or dismiss it according to the UI.
+
+## Tips
+
+- Prefer **specific prompts** when starting from the dashboard (“Todo app with local-only list and dark mode”) so the first scaffold matches your goal.
+- Reopen old projects from the list instead of re-describing from scratch—you keep **history and versions**.
+
+Next: [How to build your first app](/first-app) · [Chat & AI assistant](/chat-ai-assistant)

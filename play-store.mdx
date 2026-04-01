@@ -1,0 +1,33 @@
+---
+title: Play Store
+description: APK for testing, AAB for production, and Google Play listing basics from an OpenV2 Expo project.
+---
+
+Android distribution on Google Play centers on **AAB** (Android App Bundle) for release, while **APK** files are useful for **side-loading** and quick device tests—patterns also reflected in mobile-builder docs such as [Rork’s Play guides](https://docs.rork.com/).
+
+## Test on a physical Android device
+
+1. Produce an **APK** (or use **internal testing** track with an AAB) via your **EAS / build** flow from OpenV2.
+2. Enable **Install from unknown sources** only for trusted test builds.
+3. Validate **permissions**, **back navigation**, and **keyboard** behavior.
+
+## Production: AAB
+
+- Play Console requires **AAB** for new apps and most updates.
+- Configure **signing** (Play App Signing recommended).
+- Complete **Data safety**, **content rating**, and **store listing** assets.
+
+## In OpenV2
+
+- Open **Builds** from the header and follow the **Android** path (APK vs AAB) in the modal.
+- Align **versionCode** / **versionName** with Play Console expectations before each upload.
+
+## Checklist mindset
+
+- **Icons** (adaptive icon), **feature graphic**, **short and full description**.
+- **Privacy policy** URL if you collect data.
+- **Closed testing** track before production if possible.
+
+---
+
+Related: [How to test on your device](/test-on-device) · [Builds & mobile](/builds-mobile)

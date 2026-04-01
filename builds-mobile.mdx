@@ -1,0 +1,33 @@
+---
+title: Builds & mobile distribution
+description: EAS-style builds, Android APK/AAB, iOS flows, and app icons from the header build tools.
+---
+
+OpenV2 includes **Expo / EAS-oriented build helpers** so you can move from browser preview toward **store-ready binaries**—exact steps appear in the in-app **build modal**.
+
+## Opening the build flow
+
+From the **header**, use the **build** entry (labels vary by version) to open the **Expo build** wizard.
+
+## Platforms
+
+The wizard supports paths for:
+
+- **Android** — **APK** or **AAB** (Play Store–style) depending on selections.
+- **iOS** — guided steps involving **Apple** and **Expo** accounts, including submission flows where configured.
+
+Follow each step in the modal; it collects credentials, explains what Expo needs, and tracks **build status**.
+
+## App icon
+
+You can generate or upload an **app icon** so it is written into the template (`assets/images/icon.png` and adaptive icon paths) and optionally persisted to your **project** record for dashboard thumbnails.
+
+## Downloads & history
+
+Build artifacts and status may be available through **build history** and **download** APIs when your deployment wires EAS webhooks and storage—if a download link does not appear, check notifications or ask your workspace admin.
+
+<Warning>
+  iOS builds require Apple developer setup; Android builds require signing keys and Play Console steps for production. OpenV2 assists the Expo side—you remain responsible for store policies and credentials.
+</Warning>
+
+Related: [Preview & devices](/preview-devices) · [App Store](/app-store) · [Play Store](/play-store)

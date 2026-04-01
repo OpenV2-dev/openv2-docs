@@ -1,0 +1,85 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "OpenV2",
+  "description": "Learn how OpenV2 works, how projects run in the browser, and how to build and ship Expo apps with AI.",
+  "colors": {
+    "primary": "#06b6d4",
+    "light": "#22d3ee",
+    "dark": "#0891b2"
+  },
+  "appearance": {
+    "default": "dark"
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Open app",
+        "href": "https://openv2.dev"
+      },
+      {
+        "label": "FAQ",
+        "href": "/faq"
+      }
+    ]
+  },
+  "redirects": [
+    { "source": "/introduction", "destination": "/welcome" },
+    { "source": "/quickstart", "destination": "/first-app" },
+    { "source": "/cloud-backend", "destination": "/backend" }
+  ],
+  "navigation": {
+    "groups": [
+      {
+        "group": "Getting started",
+        "icon": "sparkles",
+        "pages": [
+          "welcome",
+          "idea-validation",
+          "first-app",
+          "test-on-device",
+          "prompting"
+        ]
+      },
+      {
+        "group": "OpenV2 & Expo",
+        "icon": "smartphone",
+        "pages": ["expo-and-openv2"]
+      },
+      {
+        "group": "Workspace",
+        "icon": "layout-dashboard",
+        "pages": [
+          "dashboard-projects",
+          "chat-ai-assistant",
+          "workbench-editor",
+          "preview-devices",
+          "versions-history"
+        ]
+      },
+      {
+        "group": "Building complex apps",
+        "icon": "puzzle",
+        "pages": ["backend", "integrations"]
+      },
+      {
+        "group": "Publishing",
+        "icon": "upload",
+        "pages": ["app-store", "play-store", "builds-mobile"]
+      },
+      {
+        "group": "Team & account",
+        "icon": "users",
+        "pages": ["collaboration", "billing-plans", "settings-account"]
+      },
+      {
+        "group": "Help",
+        "icon": "circle-help",
+        "pages": ["faq", "troubleshooting"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+---
+title: Preview & devices
+description: In-browser device frames, reload behavior, QR codes, tunnel preview, and the element inspector.
+---
+
+## Device frames
+
+OpenV2 renders your app inside **simulated devices** (for example recent iPhone, Pixel, and Galaxy profiles) so you can judge layout and safe areas. Switch devices from the preview toolbar when the option is available.
+
+## Web preview
+
+The template runs **Expo for web** in the preview iframe. This is ideal for fast iteration; some native-only APIs may behave differently than on a physical device—validate critical native features on hardware when needed.
+
+## Reload and ports
+
+Use **reload** in the preview chrome if hot reload does not pick up a change. If your project exposes multiple dev ports, use the **port selector** when offered.
+
+## Real device preview
+
+Two common paths:
+
+1. **Expo Go + QR** — scan from the dev server output when using Expo’s QR workflow (requires Expo Go on the phone).
+2. **Tunnel** — OpenV2 can proxy traffic through infrastructure (for example **Cloudflare**-backed tunneling) so a phone browser reaches your local dev server without the same LAN—availability depends on deployment configuration.
+
+Follow the on-screen steps in the **QR / tunnel** panel inside Preview.
+
+## Element inspector
+
+When enabled, you can **click elements** in the preview. Selection data is sent back as context so you can say “make this button larger” and the assistant knows **which** button you mean.
+
+<Warning>
+  Tunnel and QR depend on network conditions and third-party services. If connection fails, try again on a stable network or fall back to in-browser preview only.
+</Warning>
+
+Related: [Builds & mobile](/builds-mobile)

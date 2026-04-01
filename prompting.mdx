@@ -1,0 +1,44 @@
+---
+title: How to prompt successfully
+description: Patterns that produce cleaner Expo code, fewer round-trips, and better previews in OpenV2.
+---
+
+## Be specific about the outcome
+
+Weak: “Make it better.”
+
+Strong: “On Home, replace the flat list with a SectionList grouped by date; empty state shows an illustration and primary CTA.”
+
+## Name constraints up front
+
+- **Navigation library** (e.g. Expo Router vs React Navigation—state what you want).
+- **Styling** (StyleSheet only, NativeWind, Tamagui—if you have a preference).
+- **Data** (local state only vs Supabase—see [Backend](/backend)).
+
+## Work in slices
+
+Ship **one flow** per burst of prompts: auth screen → home list → detail → then polish. Large “build the whole app” requests produce more regressions.
+
+## Point to files when you know them
+
+“Issue in `app/(tabs)/index.tsx` line with the FlatList” saves the model a search pass.
+
+## Use the element inspector
+
+When available, **click the UI** in preview so the assistant knows **which** component you mean—especially for spacing, color, and copy tweaks.
+
+## Ask for verification steps
+
+End important requests with: “List files changed and how I can verify in Preview.”
+
+## When something breaks
+
+Paste the **terminal error** or **red box** text. Ask: “Fix root cause; do not silence TypeScript with `any` unless unavoidable.”
+
+## Credits discipline
+
+Shorter, clearer prompts often cost **fewer follow-up turns**. Review [Billing & plans](/billing-plans) so you know your daily and monthly limits.
+
+---
+
+Related: [Chat & AI assistant](/chat-ai-assistant) · [Workbench & editor](/workbench-editor)
