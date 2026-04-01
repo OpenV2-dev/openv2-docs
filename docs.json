@@ -11,6 +11,11 @@
   "appearance": {
     "default": "dark"
   },
+  "seo": {
+    "metatags": {
+      "canonical": "https://docs.openv2.dev"
+    }
+  },
   "icons": {
     "library": "lucide"
   },
